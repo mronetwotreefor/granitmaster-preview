@@ -1,0 +1,162 @@
+/* ГранитМастер — дизайн-токены утверждённого макета v7, style=b.
+   Все значения сняты с макета без изменений: assets/gm-v7-chrome.css, assets/gm-home-v7.css
+   (репозиторий mronetwotreefor/granitmaster-preview) и computed-стили Chrome, 11.12.2026.
+   Подключение: html[data-style="b"] уже задаёт эти значения на макете. */
+:root {
+  /* Шрифт */
+  --gm-font: "Golos Text", system-ui, -apple-system, sans-serif;   /* 400–500: golos-regular.ttf, 600–800: golos-semibold.ttf */
+
+  /* Фоны секций (чередуются) */
+  --gm-white: #FFFFFF;
+  --gm-ice: #F1F8FF;        /* .v7-sec--ice */
+  --gm-lav: #EDEFF5;        /* .v7-sec--lav */
+  --gm-peri: #F4F6FC;       /* .v7-sec--peri */
+  --gm-soft: #F6F9FD;       /* карточки категорий */
+
+  /* Тёмно-синий */
+  --gm-ink: #16213E;        /* основной текст body */
+  --gm-navy: #1E2C5C;       /* заголовки H1–H3, кнопки-«призраки» */
+  --gm-navy-deep: #152147;
+  --gm-steel: #445692;      /* подзаголовок H2 (.v7-h2-sub), подсказки */
+  --gm-body: #313E57;       /* абзацы */
+  --gm-muted: #586680;      /* подписи, хлебные крошки */
+  --gm-marine: #203252;     /* бейдж marine */
+  --gm-stat-blue: #274285;  /* цифры верхнего яруса фактов */
+  --gm-fab: #33457E;        /* круглые кнопки дока */
+  --gm-line: rgba(30, 44, 92, 0.10);
+  --gm-line-strong: rgba(30, 44, 92, 0.20);
+  --gm-sky-front: #D9EBFA;  /* фронт карточки акции */
+  --gm-sky-back: #A7C2DF;   /* задняя карточка акции */
+
+  /* Живой изумруд (только style=b) */
+  --gm-accent: #227836;
+  --gm-accent-soft: #E5F4E8;
+  --gm-accent-line: #B2DBBA;
+  --gm-accent-ink: #195224;
+  --gm-emerald-cta: #268A3B;     /* старт градиента кнопки */
+  --gm-emerald-hdr-2: #1F6E30;
+  --gm-mint-on-dark: #C7F0D4;    /* выделение в баннере фиксации цены */
+  --gm-calc-bar: #7DE08D;
+  /* Шалфейные акценты макета */
+  --gm-step-num: #4F8546;
+  --gm-tip-bg: #E4F0E1;
+  --gm-tip-border: #B6D4AE;
+  --gm-tip-ink: #1F4619;
+  --gm-prepay-ink: #183E13;
+  --gm-prepay-sub: #1C3A18;
+  --gm-cat-title: #1F551D;
+
+  /* Служебные */
+  --gm-star: #E89D17;
+  --gm-online: #29A71A;
+  --gm-footer-bg: #202530;
+  --gm-footer-ink: #E2E8F4;
+
+  /* Внутренние страницы (site.css, без v7-окраски) */
+  --gm-inner-link: #2B5CA8;
+  --gm-inner-aside: #F1F3F4;
+  --gm-inner-select-border: #BDCBDC;
+
+  /* Градиенты */
+  --gm-grad-nav: linear-gradient(90deg, #435796 24%, #1B2A59 76%);
+  --gm-grad-cta: linear-gradient(92deg, #268A3B 0%, #1B2C5C 74%);
+  --gm-grad-cta-hover: linear-gradient(92deg, #1F7431 0%, #134B1E 86%);
+  --gm-grad-hdr-cb: linear-gradient(90deg, #268A3B 0%, #1F6E30 100%);
+  --gm-grad-hdr-cb-hover: linear-gradient(90deg, #1E7130 0%, #165423 100%);
+  --gm-grad-badge-hit: linear-gradient(90deg, #247E37 0%, #1B2C5C 100%);
+  --gm-grad-rubric: linear-gradient(90deg, #1E2C5C 0%, #44599A 100%);
+  --gm-grad-prepay: linear-gradient(92deg, #98C28C 0%, #C6E3BE 100%);
+  --gm-grad-plus: linear-gradient(180deg, #EEF1F7 14%, #B5DAA8 100%);
+  --gm-grad-story-more: linear-gradient(160deg, #FFFFFF 12%, #CBE5C3 100%);
+  --gm-grad-hero-main: radial-gradient(circle at 76% 50%, rgba(217,235,250,.62) 0%, rgba(244,248,255,.85) 55%, #FFFFFF 100%);
+  --gm-grad-hero-promo: linear-gradient(128deg, #274482 0%, #3E66B0 52%, #1D2E5E 100%);
+  --gm-grad-hero-svo: linear-gradient(126deg, #1A2B56 0%, #314E8E 60%, #4E6EAE 100%);
+  --gm-grad-promo-tile: linear-gradient(135deg, #1E2E5E 0%, #3E5FA4 100%);
+  --gm-grad-starter: linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 46%);
+  --gm-grad-stats-bot: linear-gradient(125deg, #17254F 0%, #2C4A8E 58%, #496BB3 100%);
+  --gm-grad-fix: linear-gradient(326deg, #9EB4F2 0%, #2C4688 52%, #1B2956 100%);
+  --gm-grad-bento: radial-gradient(circle at 50% 35%, #FFFFFF 12%, #DCE5F5 100%);
+  --gm-grad-stage-visual: radial-gradient(circle at 50% 52%, #FFFFFF 44%, #EEF4FC 100%);
+  --gm-veil-adv-deep: linear-gradient(92deg, rgba(20,32,68,.96) 0%, rgba(24,37,78,.94) 38%, rgba(28,43,88,.84) 72%, rgba(52,70,122,.26) 100%);
+  --gm-veil-adv-slate: linear-gradient(92deg, rgba(42,57,98,.96) 0%, rgba(50,66,110,.94) 38%, rgba(58,75,122,.84) 72%, rgba(84,100,146,.26) 100%);
+
+  /* Тени */
+  --gm-shadow-card: 0 12px 32px rgba(24, 37, 74, 0.07);
+  --gm-shadow-hover: 0 18px 42px rgba(24, 37, 74, 0.13);
+  --gm-shadow-cta: 0 10px 26px rgba(27, 44, 92, 0.28);
+  --gm-shadow-cta-hover: 0 14px 32px rgba(24, 37, 74, 0.30);
+  --gm-shadow-header: 0 4px 16px rgba(18, 37, 64, 0.043);
+  --gm-shadow-nav: 0 4px 16px rgba(24, 37, 74, 0.10);
+  --gm-shadow-starter: 0 14px 36px rgba(30, 58, 122, 0.12);
+  --gm-shadow-stats: 0 18px 48px rgba(24, 37, 74, 0.12);
+  --gm-shadow-promo-front: 0 22px 46px rgba(10, 20, 46, 0.30);
+  --gm-shadow-promo-back: 0 14px 30px rgba(13, 24, 52, 0.22);
+  --gm-shadow-prepay: 0 16px 40px rgba(24, 37, 74, 0.08);
+  --gm-shadow-fab: 0 10px 26px rgba(24, 37, 74, 0.28);
+  --gm-shadow-tab: 0 3px 10px rgba(24, 37, 74, 0.10);
+
+  /* Скругления (style=b) */
+  --gm-r-card: 16px;
+  --gm-r-pill: 8px;        /* бейджи, рубрики */
+  --gm-r-adv: 10px;        /* карточки преимуществ */
+  --gm-r-btn: 12px;
+  --gm-r-chip: 10px;
+  --gm-r-review: 18px;
+  --gm-r-promo-tile: 18px;
+  --gm-r-promo-front: 22px;
+  --gm-r-promo-back: 20px;
+  --gm-r-prepay: 24px;
+  --gm-r-stage: 24px;
+  --gm-r-hero: 26px;
+  --gm-r-stats: 28px;
+  --gm-r-full: 999px;
+  --gm-r-inner-btn: 8px;
+
+  /* Сетка и отступы */
+  --gm-container: 1240px;
+  --gm-gutter: 22px;           /* ≤720px: 15px */
+  --gm-sec-pad: 70px;          /* ≤720px: 44px */
+  --gm-sec-pad-tight: 54px;    /* ≤720px: 34px */
+  --gm-gap-cards: 20px;
+  --gm-gap-reviews: 18px;
+  --gm-bp-lg: 1080px; --gm-bp-md: 959px; --gm-bp-sm: 720px; --gm-bp-xs: 350px;
+
+  /* Типографика (десктоп / мобайл 390) */
+  --gm-h1: 700 48px/1.09 var(--gm-font);          /* hero, 390: 21.5px/1.1 */
+  --gm-h1-inner: 600 48px/1.15 var(--gm-font);    /* внутренние страницы */
+  --gm-h2: 700 40px/1.12 var(--gm-font);          /* 390: 26px */
+  --gm-h2-sub: 600 28px/1.12 var(--gm-font);      /* 390: 20px, цвет --gm-steel */
+  --gm-h3: 700 22px/1.2 var(--gm-font);
+  --gm-h3-card: 700 18px/1.26 var(--gm-font);     /* 390: 16.5px */
+  --gm-lead: 400 17.5px/1.54 var(--gm-font);
+  --gm-text: 400 16px/1.56 var(--gm-font);        /* 390: 14.8px */
+  --gm-small: 400 13.8px/1.4 var(--gm-font);
+  --gm-price: 800 25px/1.2 var(--gm-font);
+  --gm-stat: 800 48px/1.05 var(--gm-font);
+  --gm-btn: 700 15px/1.2 var(--gm-font);
+  --gm-badge: 700 12.2px/1.2 var(--gm-font);
+}
+
+/* ===== 05 · Дополнения (11.12.2026): шкала отступов, сетка, новые 6 блоков ===== */
+:root {
+  /* Шкала отступов (шаг 4/8) */
+  --gm-s-1: 4px;  --gm-s-2: 8px;  --gm-s-3: 12px; --gm-s-4: 16px; --gm-s-5: 20px;
+  --gm-s-6: 24px; --gm-s-7: 32px; --gm-s-8: 40px; --gm-s-9: 48px; --gm-s-10: 56px;
+  --gm-s-11: 64px; --gm-s-12: 72px; --gm-s-13: 96px;
+  /* Сетка: 12 колонок внутри контейнера 1240 */
+  --gm-cols: 12;
+  --gm-col-gap: 20px;          /* 1440 / 1024 */
+  --gm-col-gap-md: 16px;       /* 768 */
+  --gm-col-gap-sm: 12px;       /* 390: 4 колонки */
+  /* Новые блоки */
+  --gm-promo-price: 800 64px/1 var(--gm-font);
+  --gm-promo-price-sm: 800 44px/1 var(--gm-font);
+  --gm-fact-hero: 800 120px/0.95 var(--gm-font);
+  --gm-fact-hero-sm: 800 76px/0.95 var(--gm-font);
+  --gm-fact-num: 800 44px/1 var(--gm-font);
+  --gm-step-num: 800 56px/1 var(--gm-font);
+  --gm-r-photo: 14px;          /* фото внутри карточки */
+  --gm-r-widget: 999px;
+  --gm-ease: cubic-bezier(.2,.7,.2,1);
+  --gm-dur: .22s;
+}
