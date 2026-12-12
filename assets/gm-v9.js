@@ -101,7 +101,7 @@
       dots.forEach((d, i) => {
         const active = i === idx;
         d.classList.toggle('is-active', active);
-        d.setAttribute('aria-selected', String(active));
+        d.setAttribute('aria-pressed', String(active));
       });
       if (prev) prev.disabled = idx <= 0;
       if (next) next.disabled = idx >= slides.length - 1;
@@ -274,7 +274,7 @@
       dots.forEach((d, i) => {
         const active = i === idx;
         d.classList.toggle('is-active', active);
-        d.setAttribute('aria-selected', String(active));
+        d.setAttribute('aria-pressed', String(active));
       });
       if (prevBtn) prevBtn.disabled = atStart;
       if (nextBtn) nextBtn.disabled = atEnd || maxScroll <= 2;
@@ -1127,7 +1127,7 @@
   const siteHdr = document.querySelector('.site-header');
   if (siteHdr) {
     const syncHdrHeight = () => {
-      if (window.innerWidth <= 1020) {
+      if (window.innerWidth <= 1050) {
         document.documentElement.style.removeProperty('--gm-hdr-h');
         return;
       }
@@ -1179,6 +1179,24 @@
     track('request_opened');
     ensureCallbackChallenge();
     qlDlg.showModal();
+  }, true);
+
+
+  // V16 Image / 2GIS Review Zoom Modal — crisp native proportions + live title sync
+  document.addEventListener('click', (e) => {
+    const enl = e.target.closest('[data-enlarge]');
+    if (!enl) return;
+    const imgEl = document.getElementById('large-model');
+    if (imgEl) {
+      imgEl.removeAttribute('width');
+      imgEl.removeAttribute('height');
+    }
+    const titleEl = document.getElementById('image-dialog-title');
+    if (titleEl) {
+      titleEl.textContent = enl.dataset.imageLabel || 'Просмотр фотографии';
+    }
+    const bodyEl = document.querySelector('#image-dialog .v16-img-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
   }, true);
 
 })();

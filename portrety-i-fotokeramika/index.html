@@ -18,13 +18,13 @@
   <meta property="og:description" content="Бережная ретушь старых фото, алмазная гравировка на чёрном граните, фотокерамика и цветной портрет в стекле триплекс в Красноярске. Согласование макета до запуска станка."/>
   <meta property="og:url" content="https://granitmaster24.ru/portrety-i-fotokeramika/"/>
   <meta property="og:image" content="https://granitmaster24.ru/assets/gm-work-119500-960.webp"/>
-  <link rel="stylesheet" href="/granitmaster-preview/assets/tokens.css?v=15.0"/>
-  <link rel="stylesheet" href="/granitmaster-preview/assets/gm-v15-inner-works.min.css?v=15.0"/>
+  <link rel="stylesheet" href="/granitmaster-preview/assets/tokens.css?v=16.0"/>
+  <link rel="stylesheet" href="/granitmaster-preview/assets/gm-v16-inner-works.min.css?v=16.0"/>
   <script id="gm-release-config" type="application/json">{"metrika": {"enabled": false, "counter_id": 113663244, "webvisor": false, "goals": ["lead_submitted", "lead_economy_submitted", "popup_lead_submitted", "popup_shown", "quick_form_opened", "quiz_started", "quiz_completed", "form_started", "pdf_guide_downloaded", "phone_clicked", "telegram_clicked", "max_clicked", "directions_clicked", "request_opened"]}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://granitmaster24.ru/#business", "name": "ГранитМастер", "legalName": "ИП Солдатенко Николай Алексеевич", "description": "Изготовление и установка памятников и благоустройство участков на всех кладбищах Красноярска и пригорода. Ретушь портретов, 3D-проект до изготовления, твёрдая цена по договору.", "url": "https://granitmaster24.ru/", "telephone": "+79631917141", "email": "ritual24rf@bk.ru", "openingHours": "Mo-Su 10:00-18:00", "image": "https://granitmaster24.ru/assets/gm-work-119500-960.webp", "logo": "https://granitmaster24.ru/assets/logo.webp", "priceRange": "19500-1000000 RUB", "address": {"@type": "PostalAddress", "addressCountry": "RU", "addressRegion": "Красноярский край", "addressLocality": "Красноярск", "streetAddress": "ул. Новая, 1, строение 3"}, "areaServed": [{"@type": "City", "name": "Красноярск"}, {"@type": "AdministrativeArea", "name": "Красноярский край"}], "sameAs": ["https://yandex.ru/maps/org/granitmaster/9137196997/", "https://2gis.ru/krasnoyarsk/firm/70000001089462814"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://granitmaster24.ru/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://granitmaster24.ru/uslugi/"}, {"@type": "ListItem", "position": 3, "name": "Портреты и фотокерамика", "item": "https://granitmaster24.ru/portrety-i-fotokeramika/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Получится ли чёткий портрет со старой выцветшей или треснувшей бумажной фотографии?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Наш ретушёр бережно убирает заломы, царапины, пятна и восстанавливает чёткость черт лица, сохраняя естественное сходство. Макет обязательно присылаем вам на проверку до нанесения на камень или стекло."}}, {"@type": "Question", "name": "Какой вариант портрета выбрать: гравировку на камне или цветное стекло триплекс?", "acceptedAnswer": {"@type": "Answer", "text": "На чёрном габбро-диабазе классическая алмазная гравировка смотрится строго и контрастно. Для светлого, серого, коричневого или красного гранита (а также если нужен живой цветной или ростовой портрет) лучше всего подходит закалённое стекло триплекс или фотокерамика."}}, {"@type": "Question", "name": "Как правильно переснять старую бумажную фотографию дома на телефон?", "acceptedAnswer": {"@type": "Answer", "text": "Положите снимок на ровную поверхность днём у окна без прямых солнечных лучей и вспышки (чтобы не было бликов), держите телефон строго параллельно фото и отправьте файлом (документом) в MAX или Telegram — либо принесите оригинал в офис на ул. Новую, 1, стр. 3."}}, {"@type": "Question", "name": "Сколько правок можно внести в макет портрета и надписи?", "acceptedAnswer": {"@type": "Answer", "text": "Мы приступаем к гравировке или печати только после того, как вы проверили каждую черту портрета, фамилию, даты и эпитафию и подтвердили макет (п. 3.11 договора)."}}]}</script>
-  <script defer="" src="/granitmaster-preview/assets/gm-v15.min.js?v=15.0"></script>
+  <script defer="" src="/granitmaster-preview/assets/gm-v16.min.js?v=16.0"></script>
 </head>
 <body class="v19-site v8-inner-page" data-page="service-portrety">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -516,10 +516,15 @@
     </div>
   </dialog>
 
-  <dialog id="image-dialog" aria-label="Просмотр фотографии">
-    <button type="button" class="close" data-image-close="" aria-label="Закрыть изображение">×</button>
-    <img id="large-model" src="/granitmaster-preview/assets/gm-work-119500-960.webp" width="960" height="720" loading="lazy" alt="Фотография мастерской ГранитМастер"/>
-    <p>Мастерская «ГранитМастер», г. Красноярск. Персональные данные скрыты.</p>
+  <dialog id="image-dialog" class="v16-img-dialog" aria-labelledby="image-dialog-title">
+    <div class="v16-img-head">
+      <strong class="v16-img-title" id="image-dialog-title">Просмотр фотографии</strong>
+      <button type="button" class="close" data-image-close="" aria-label="Закрыть изображение">×</button>
+    </div>
+    <div class="v16-img-body">
+      <img id="large-model" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1" loading="lazy" alt="Фотография мастерской ГранитМастер"/>
+    </div>
+    <p class="v16-img-cap">Мастерская «ГранитМастер», г. Красноярск. Персональные данные скрыты.</p>
   </dialog>
 
   <section class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-heading" hidden="">

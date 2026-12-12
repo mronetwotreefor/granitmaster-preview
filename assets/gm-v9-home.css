@@ -3891,3 +3891,41 @@ html[data-style="a"] .v7-fix-copy h2 em { color: #CBE6FF; }
     gap: 9px !important;
   }
 }
+
+
+/* V16 Accessibility contrast & 24x24px dot touch targets */
+.v7-zoom-pill,
+.v7-story-tag,
+.v7-stone-mode {
+  background: rgba(22, 33, 62, 0.92) !important;
+}
+.v7-dots {
+  gap: 2px !important;
+}
+.v7-dots button {
+  width: auto !important;
+  min-width: 24px !important;
+  height: 24px !important;
+  padding: 8px 6px !important;
+  background: transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.v7-dots button::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(30, 44, 92, 0.28);
+  transition: width 0.22s ease, background 0.22s ease;
+}
+.v7-dots button.is-active {
+  width: auto !important;
+  background: transparent !important;
+}
+.v7-dots button.is-active::after {
+  width: 24px;
+  background: var(--v7-navy);
+}
