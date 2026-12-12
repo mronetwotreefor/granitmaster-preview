@@ -233,12 +233,34 @@ main button.button.secondary:hover,
   margin: 0 auto;
   padding: 0 22px;
 }
-.v8-crumbs {
+.v8-crumbs,
+.v8-breadcrumbs {
   display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
   font-size: 13px; color: var(--gm-muted); margin-bottom: 14px;
 }
-.v8-crumbs a { color: var(--gm-accent-ink); text-decoration: none; font-weight: 600; }
-.v8-crumbs a:hover { text-decoration: underline; }
+.v8-crumbs a,
+.v8-breadcrumbs a { color: var(--gm-accent-ink); text-decoration: none; font-weight: 600; }
+.v8-crumbs a:hover,
+.v8-breadcrumbs a:hover { color: var(--gm-navy); text-decoration: underline; }
+.v13-cem-step a,
+.v13-cem-card a,
+.v13-cem-bank a,
+.v8-section a:not([class]),
+.v8-faq-item a {
+  color: var(--gm-accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(25, 82, 36, 0.30);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.v13-cem-step a:hover,
+.v13-cem-card a:hover,
+.v13-cem-bank a:hover,
+.v8-section a:not([class]):hover,
+.v8-faq-item a:hover {
+  color: var(--gm-navy);
+  border-bottom-color: var(--gm-navy);
+}
 .v8-page-hero-row {
   display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
 }
@@ -862,5 +884,115 @@ mark { background: transparent !important; color: inherit !important; padding: 0
   }
   .v13-cem-hero-fig img {
     height: 230px;
+  }
+}
+
+
+/* ==========================================================================
+   V15 UNIFIED BRANDBOOK SERVICE HUB (/uslugi/) & 4-COLUMN PROCESS GRID
+   ========================================================================== */
+.v15-srv-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.v15-srv-card {
+  background: #FFFFFF;
+  border: 1px solid var(--gm-line);
+  border-radius: var(--gm-r-card);
+  overflow: hidden;
+  box-shadow: var(--gm-shadow-card);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.v15-srv-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gm-accent-line);
+  box-shadow: var(--gm-shadow-hover);
+}
+.v15-srv-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--gm-soft);
+}
+.v15-srv-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+.v15-srv-card:hover .v15-srv-photo img {
+  transform: scale(1.03);
+}
+.v15-srv-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(22, 33, 62, 0.86);
+  color: #FFFFFF;
+  font: 700 11.5px/1.2 var(--gm-font);
+  backdrop-filter: blur(4px);
+}
+.v15-srv-body {
+  padding: 16px 17px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.v15-srv-body h3 {
+  margin: 0;
+  font: 700 17px/1.25 var(--gm-font);
+  color: var(--gm-navy);
+}
+.v15-srv-body p {
+  margin: 0;
+  font: 400 13.6px/1.48 var(--gm-font);
+  color: var(--gm-body);
+}
+.v15-srv-link {
+  margin-top: auto;
+  padding-top: 8px;
+  font: 700 13.5px/1.2 var(--gm-font);
+  color: var(--gm-accent-ink);
+}
+.v15-four-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.v15-fig-contain {
+  background: var(--gm-soft) !important;
+}
+.v15-fig-contain img {
+  object-fit: contain !important;
+  background: var(--gm-soft);
+  height: 336px;
+  padding: 12px 12px 4px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1100px) {
+  .v15-srv-grid,
+  .v15-four-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .v15-srv-grid,
+  .v15-four-grid {
+    grid-template-columns: 1fr;
+  }
+  .v15-fig-contain img {
+    height: 260px;
   }
 }
