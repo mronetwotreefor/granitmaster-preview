@@ -3177,3 +3177,442 @@ html[data-style="a"] .v7-fix-copy h2 em { color: #CBE6FF; }
     height: 420px !important;
   }
 }
+
+
+/* ==========================================================================
+   V11 MOBILE & UX REFINEMENTS (12.12.2026)
+   ========================================================================== */
+
+/* Highlighted Promo tab in Hero showcase + mobile swipe controls */
+.v7-hb-tab--promo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gm-accent-ink) !important;
+  background: rgba(229, 244, 232, 0.72);
+}
+.v7-hb-tab--promo.is-active {
+  background: var(--gm-accent) !important;
+  color: #FFFFFF !important;
+}
+.v11-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--gm-accent);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  flex: none;
+}
+.v7-hb-tab--promo.is-active .v11-tab-badge {
+  background: #FFFFFF;
+  color: var(--gm-accent-ink);
+}
+.v11-hb-mob-bar {
+  display: none;
+}
+
+/* Centered prominent "Все 22 работы со сметами" button under #complexes */
+.v11-complex-more-row {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+.v11-complex-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--gm-navy);
+  color: var(--gm-navy);
+  font: 700 14.5px/1.2 var(--gm-font);
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(24, 37, 74, 0.06);
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.v11-complex-more-btn:hover {
+  background: var(--gm-navy);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Portrait board: NEVER crop faces on any viewport! */
+.gm-adv__card img.is-portrait-board {
+  object-fit: contain !important;
+  background: #613D23 !important;
+}
+.v7-portrait-fig img.is-portrait-board {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #5E3A20 !important;
+}
+
+/* 2GIS non-zooming touch-friendly card + explicit bottom zoom button */
+.v11-2gis-shot {
+  height: 438px;
+  padding: 10px 14px 0;
+  background: #FFFFFF;
+  overflow: hidden;
+  position: relative;
+}
+.v11-2gis-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.v11-2gis-shot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+  pointer-events: none;
+}
+.v11-2gis-zoom-btn {
+  margin: 0 12px 12px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--gm-line-strong);
+  background: var(--gm-soft);
+  color: var(--gm-navy);
+  font: 700 13px/1.2 var(--gm-font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.v11-2gis-zoom-btn:hover {
+  background: var(--gm-ice);
+  border-color: var(--gm-navy);
+}
+
+/* Mobile carousel arrow buttons inside .v7-carousel-foot */
+.v11-mob-arrows {
+  display: none;
+}
+
+/* Calculator mobile compact preview bar (hidden on desktop where 2 columns sit side-by-side) */
+.v11-calc-mob-bar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  /* Clean mobile section headings without jagged balance breaks */
+  .v7-head h2,
+  .gm-h2 {
+    text-wrap: pretty !important;
+    font-size: 23px !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.015em !important;
+  }
+
+  /* 1. Hero mobile showcase: zero bottom empty void + clear swipe bar */
+  .v7-hb-tabs {
+    padding: 3px !important;
+    gap: 3px !important;
+  }
+  .v7-hb-tab {
+    font-size: 11px !important;
+    padding: 7px 6px !important;
+  }
+  .v7-hb-track {
+    align-items: flex-start !important;
+    transition: height 0.24s ease;
+  }
+  .v7-hb-slide {
+    padding: 14px 14px 12px !important;
+    gap: 10px !important;
+  }
+  .v7-hb-slide--main .v7-ha-visual img {
+    max-height: 164px !important;
+    max-width: 242px !important;
+  }
+  .v11-hb-mob-bar {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 4px;
+  }
+  .v11-hb-mob-hint {
+    font: 600 12px/1.2 var(--gm-font);
+    color: var(--gm-steel);
+  }
+  .v11-hb-mob-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .v11-mini-arr {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--gm-line-strong);
+    background: #FFFFFF;
+    color: var(--gm-navy);
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .v11-mini-arr:disabled {
+    opacity: 0.35;
+  }
+
+  /* 2. Starter forms heading & aligned single-line price boxes + smooth non-sticky swipe */
+  .v7-starter-wrap {
+    margin-top: 30px !important;
+  }
+  .v7-starter-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    margin-bottom: 14px !important;
+  }
+  .v7-starter-head h3 {
+    font-size: 21px !important;
+    line-height: 1.18 !important;
+  }
+  .v7-starter-head span {
+    font-size: 13px !important;
+    line-height: 1.38 !important;
+  }
+  .v7-starter-grid,
+  .v7-complex-track,
+  .v7-2gis-track {
+    scroll-snap-type: x proximity !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    margin-inline: -15px;
+    padding-inline: 15px !important;
+    scroll-padding-inline: 15px;
+  }
+  .v7-starter-card {
+    flex: 0 0 86% !important;
+  }
+  .v7-starter-price {
+    padding: 9px 12px !important;
+    min-height: 44px;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+  .v7-starter-price strong {
+    font-size: 19.5px !important;
+    white-space: nowrap !important;
+    flex: none;
+  }
+  .v7-starter-price span {
+    font-size: 11.6px !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .v11-mob-arrows {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* 3. "Предложения мастерской": 1-line heading + all 4 promos visible at once WITHOUT horizontal swipe! */
+  .v7-promos-strip-head {
+    margin-top: 28px !important;
+    margin-bottom: 12px !important;
+  }
+  .v7-promos-strip-head h3 {
+    font-size: 20.5px !important;
+    line-height: 1.18 !important;
+  }
+  #v7-promos-foot {
+    display: none !important;
+  }
+  .v7-promos-track {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    overflow: visible !important;
+    padding-bottom: 0 !important;
+  }
+  .v7-promo-tile {
+    flex: none !important;
+    width: 100% !important;
+    padding: 14px 16px !important;
+    border-radius: 15px !important;
+    gap: 6px !important;
+  }
+  .v7-promo-tile h4 {
+    font-size: 16px !important;
+    margin-top: 6px !important;
+  }
+  .v7-promo-tile p {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* 4. Centered full-width button under Complexes on mobile */
+  .v11-complex-more-btn {
+    width: 100%;
+  }
+
+  /* 5. Portrait board on mobile: show 100% of all 4 faces unclipped */
+  .v7-portrait-fig img.is-portrait-board {
+    aspect-ratio: auto !important;
+    max-height: 360px !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    background: #5E3A20 !important;
+  }
+
+  /* 6. Compact 1-screen Calculator on mobile */
+  .v7-calc-top {
+    padding: 12px 14px !important;
+  }
+  .v7-calc-top strong {
+    font-size: 14.8px !important;
+  }
+  .v7-calc-badge {
+    font-size: 11.5px !important;
+    padding: 3px 9px !important;
+  }
+  .v7-calc-bar {
+    margin-top: 8px !important;
+    height: 5px !important;
+  }
+  .v7-calc-tabs {
+    margin-top: 9px !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+  .v7-calc-tab {
+    padding: 5px 4px !important;
+    font-size: 11px !important;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .v7-calc-body {
+    padding: 14px !important;
+    gap: 12px !important;
+  }
+  .v7-calc-q {
+    font-size: 17.5px !important;
+    margin-bottom: 10px !important;
+  }
+  .v7-calc-opts {
+    gap: 7px !important;
+  }
+  .v7-calc-opt {
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+    align-items: center !important;
+  }
+  .v7-calc-opt strong {
+    font-size: 14px !important;
+  }
+  .v7-calc-opt small {
+    font-size: 11.8px !important;
+    margin-top: 1px !important;
+  }
+  .v7-calc-nav {
+    margin-top: 10px !important;
+  }
+  .v11-calc-mob-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: var(--gm-ice);
+    border: 1px solid #C6DCF3;
+  }
+  .v11-calc-mob-bar div strong {
+    display: block;
+    font: 800 15px/1.2 var(--gm-font);
+    color: var(--gm-navy);
+  }
+  .v11-calc-mob-bar div span {
+    display: block;
+    font: 600 11.2px/1.2 var(--gm-font);
+    color: var(--gm-steel);
+  }
+  .v11-calc-mob-bar button {
+    flex: none;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 0;
+    background: var(--gm-navy);
+    color: #FFFFFF;
+    font: 700 12.2px/1.2 var(--gm-font);
+    cursor: pointer;
+  }
+  .v7-calc-res.is-mob-collapsed {
+    display: none !important;
+  }
+
+  /* 7. Fast collections (.v9-home-podborki): neat 2-column grid without ragged widths */
+  .v9-home-podborki {
+    padding: 14px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .v9-home-podborki > strong {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+  }
+  .v9-home-podborki a {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    min-height: 42px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 9px 8px !important;
+    border-radius: 11px !important;
+    font-size: 12.6px !important;
+    line-height: 1.22 !important;
+  }
+
+  /* 8. 2GIS mobile rating pill & card height */
+  .v10-2gis-rating-bar {
+    border-radius: 14px !important;
+    padding: 10px 13px !important;
+    gap: 6px 8px !important;
+    width: 100%;
+  }
+  .v10-2gis-sep {
+    display: none !important;
+  }
+  .v10-2gis-count {
+    flex-basis: 100%;
+    font-size: 13px;
+    color: var(--gm-body);
+  }
+  .v11-2gis-shot {
+    height: 390px !important;
+  }
+}
+
+.v11-calc-mob-bar[hidden] { display: none !important; }

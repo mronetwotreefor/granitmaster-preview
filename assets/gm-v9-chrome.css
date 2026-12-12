@@ -1186,3 +1186,117 @@ html[data-style="a"] {
 @media (max-width: 1180px) and (min-width: 960px) {
   .site-header .v7-brand-note { display: none !important; }
 }
+
+
+/* ==========================================================================
+   V11 MOBILE HEADER, PROPORTIONAL LOGO, SUBTLE PHONE WAVE & UNIFORM RADIOS
+   ========================================================================== */
+.site-header .brand {
+  width: auto !important;
+  max-width: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.v7-hdr-brand .brand img {
+  width: auto !important;
+  height: 34px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+
+@keyframes gmPhoneGentleWave {
+  0%, 78%, 100% { transform: rotate(0deg) scale(1); }
+  82% { transform: rotate(-11deg) scale(1.05); }
+  86% { transform: rotate(10deg) scale(1.05); }
+  90% { transform: rotate(-7deg) scale(1.03); }
+  94% { transform: rotate(5deg) scale(1.02); }
+}
+
+@media (max-width: 1020px) {
+  .site-header .v7-header-main {
+    min-height: 50px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    gap: 8px !important;
+  }
+  .v7-hdr-brand .brand img {
+    height: 29px !important;
+    width: auto !important;
+  }
+  .site-header .mobile-call {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    background: var(--gm-accent-soft) !important;
+    border: 1px solid var(--gm-accent-line) !important;
+    color: var(--gm-accent-ink) !important;
+    margin-left: auto !important;
+    flex: none !important;
+  }
+  .site-header .mobile-call svg {
+    width: 18px !important;
+    height: 18px !important;
+    animation: gmPhoneGentleWave 4.8s ease-in-out infinite;
+  }
+  .v19-site .site-header .menu-button,
+  .site-header .menu-button {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 8px !important;
+    gap: 4px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--gm-line-strong) !important;
+  }
+  .v19-site .site-header .menu-button > span,
+  .site-header .menu-button > span {
+    height: 1.8px !important;
+    border-radius: 2px;
+    background: var(--gm-navy) !important;
+  }
+  .site-header .menu-button[aria-expanded="true"] > span:nth-child(1) {
+    transform: translateY(5.8px) rotate(45deg) !important;
+  }
+  .site-header .menu-button[aria-expanded="true"] > span:nth-child(3) {
+    transform: translateY(-5.8px) rotate(-45deg) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .mobile-call svg { animation: none !important; }
+}
+
+/* Uniform 3-equal-column channel radios ("В MAX" | "В Telegram" | "Позвонить") everywhere */
+.v4-channel-radios {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  width: 100%;
+}
+.v4-channel-radio {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 9px 6px !important;
+  border-radius: 11px !important;
+  font-size: 12.8px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  width: 100% !important;
+}
+.v4-channel-radio input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--gm-accent);
+  flex: none;
+}
+@media (max-width: 359px) {
+  .v4-channel-radio {
+    font-size: 11.5px !important;
+    padding: 8px 4px !important;
+  }
+}

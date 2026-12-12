@@ -105,6 +105,20 @@
       });
       if (prev) prev.disabled = idx <= 0;
       if (next) next.disabled = idx >= slides.length - 1;
+      const mPrev = document.getElementById('v11-hb-mob-prev');
+      const mNext = document.getElementById('v11-hb-mob-next');
+      const mHint = document.getElementById('v11-hb-mob-hint');
+      if (mPrev) mPrev.disabled = idx <= 0;
+      if (mNext) mNext.disabled = idx >= slides.length - 1;
+      if (mHint) {
+        const labels = ['Слайд 1 из 3 · листайте: Акция и СВО →', 'Слайд 2 из 3 · Акция от 23 990 ₽', 'Слайд 3 из 3 · Комплексы и СВО'];
+        mHint.textContent = labels[idx] || `Слайд ${idx + 1} из ${slides.length}`;
+      }
+      if (window.innerWidth <= 720 && slides[idx]) {
+        heroTrack.style.height = slides[idx].offsetHeight + 'px';
+      } else {
+        heroTrack.style.height = '';
+      }
     };
 
     const goHero = (idx) => {
@@ -116,6 +130,8 @@
 
     prev?.addEventListener('click', () => goHero(curSlide - 1));
     next?.addEventListener('click', () => goHero(curSlide + 1));
+    document.getElementById('v11-hb-mob-prev')?.addEventListener('click', () => goHero(curSlide - 1));
+    document.getElementById('v11-hb-mob-next')?.addEventListener('click', () => goHero(curSlide + 1));
     tabs.forEach((t) => t.addEventListener('click', () => goHero(Number(t.dataset.hbTab || 0))));
     dots.forEach((d) => d.addEventListener('click', () => goHero(Number(d.dataset.hbDot || 0))));
 
@@ -327,8 +343,8 @@
   initCarousel({
     trackId: 'v7-offers-track',
     cardSel: '.v7-starter-card',
-    prevId: null,
-    nextId: null,
+    prevId: 'v11-offers-prev',
+    nextId: 'v11-offers-next',
     dotsId: 'v7-offers-dots',
     pagerId: 'v7-offers-pager',
     itemNoun: 'Форма',
@@ -433,7 +449,7 @@
   const BRANCHES = {
     single_ground: {
       range: '39 000 – 62 500 ₽ с установкой на кладбище',
-      sub: 'Прямой гранит 100 см по акции без монтажа — 23 990 ₽ (хранение 0 ₽). В заказах 39 000 – 62 500 ₽ учтены памятник, оформление и установка.',
+      sub: 'Прямой гранит 100 см по акции без монтажа — от 23 990 ₽ (хранение 0 ₽). В заказах 39 000 – 62 500 ₽ учтены памятник, оформление и установка.',
       goal: 'lead_submitted',
       examples: [
         { img: '/granitmaster-preview/assets/gm-work-39000-640.webp', price: '39 000 ₽', title: 'Прямой гранит с надписью и установкой' },
@@ -463,7 +479,7 @@
     },
     svo: {
       range: '410 000 – 1 000 000 ₽ · воинские мемориалы с 3D',
-      sub: 'Одиночные и двухстельные комплексы с портретом в стекле, фрезеровкой и 3D-макетом. Выдаём полный пакет документов для военкомата.',
+      sub: 'Одиночные и двухстельные комплексы с портретом в стекле, фрезеровкой и 3D-макетом. Помогаем с документами на компенсацию расходов от государства (в военкомат).',
       goal: 'lead_submitted',
       examples: [
         { img: '/granitmaster-preview/assets/gm-work-410000-640.webp', price: '410 000 ₽', title: 'Стела 160×70 см с цветным портретом' },
@@ -482,7 +498,7 @@
     },
     economy: {
       range: '19 500 ₽ с табличкой и установкой',
-      sub: 'Бетонный памятник для строго ограниченного бюджета. Рядом для сравнения — натуральный гранит по акции 23 990 ₽ (от 39 000 ₽ с установкой).',
+      sub: 'Бетонный памятник для строго ограниченного бюджета. Рядом для сравнения — натуральный гранит по акции от 23 990 ₽ (от 39 000 ₽ с установкой).',
       goal: 'lead_economy_submitted',
       examples: [
         { img: '/granitmaster-preview/assets/gm-work-19500-640.webp', price: '19 500 ₽', title: 'Бетонный памятник с табличкой и установкой' },
@@ -979,5 +995,49 @@
       syncTop();
     }
   })();
+
+
+  // V11 extra mobile arrow triggers & compact calculator result preview
+  [
+    ['v11-complex-mob-prev', 'v7-complex-prev'],
+    ['v11-complex-mob-next', 'v7-complex-next'],
+    ['v11-2gis-mob-prev', 'v7-2gis-prev'],
+    ['v11-2gis-mob-next', 'v7-2gis-next'],
+  ].forEach(([mobId, mainId]) => {
+    const mb = document.getElementById(mobId);
+    const main = document.getElementById(mainId);
+    if (mb && main) mb.addEventListener('click', () => main.click());
+  });
+
+  const calcResBox = document.getElementById('v4-calc-result');
+  const calcResRange = document.getElementById('v4-res-range');
+  const mobCalcBar = document.getElementById('v11-calc-mob-bar');
+  const mobCalcRange = document.getElementById('v11-calc-mob-range');
+  const mobCalcToggle = document.getElementById('v11-calc-mob-open');
+  if (calcResBox && calcResRange && mobCalcBar && mobCalcRange && mobCalcToggle) {
+    let userExpandedCalc = false;
+    const syncMobCalc = () => {
+      mobCalcRange.textContent = (calcResRange.textContent || 'от 23 990 ₽').replace(/\s+на\s+.*/i, '');
+      const step4El = document.querySelector('[data-calc-step="4"]');
+      const step4Vis = step4El ? !step4El.hidden : false;
+      if (window.innerWidth <= 720 && !step4Vis && !userExpandedCalc) {
+        calcResBox.classList.add('is-mob-collapsed');
+        mobCalcBar.hidden = false;
+      } else {
+        calcResBox.classList.remove('is-mob-collapsed');
+        mobCalcBar.hidden = true;
+      }
+    };
+    mobCalcToggle.addEventListener('click', () => {
+      userExpandedCalc = true;
+      syncMobCalc();
+      calcResBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    document.querySelectorAll('[data-calc-field], [data-jump-step], #v4-calc-next, #v4-calc-back').forEach((el) => {
+      el.addEventListener('click', () => setTimeout(syncMobCalc, 20));
+    });
+    window.addEventListener('resize', syncMobCalc, { passive: true });
+    syncMobCalc();
+  }
 
 })();
