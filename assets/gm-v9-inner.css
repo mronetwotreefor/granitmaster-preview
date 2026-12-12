@@ -657,3 +657,41 @@ mark { background: transparent !important; color: inherit !important; padding: 0
   .v8-art-body, .v8-law-box { padding: 20px 18px; }
   .v8-section { padding: 34px 0; }
 }
+
+
+/* ===== V12 MOBILE CATALOG CHIPS & SVO HERO BUTTONS POLISH ===== */
+@media (max-width: 720px) {
+  .v8-hyper-chips {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 7px !important;
+    margin: 12px -15px 10px !important;
+    padding: 2px 15px 6px !important;
+  }
+  .v8-hyper-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .v8-hyper-chip {
+    flex: none !important;
+    white-space: nowrap !important;
+    padding: 7px 12px !important;
+    font-size: 12.6px !important;
+  }
+  .v8-svo-hero-actions,
+  .v8-hero-actions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+  .v8-svo-hero-actions a,
+  .v8-svo-hero-actions button,
+  .v8-hero-actions a,
+  .v8-hero-actions button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}

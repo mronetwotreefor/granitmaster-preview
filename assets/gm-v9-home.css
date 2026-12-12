@@ -3616,3 +3616,235 @@ html[data-style="a"] .v7-fix-copy h2 em { color: #CBE6FF; }
 }
 
 .v11-calc-mob-bar[hidden] { display: none !important; }
+
+
+/* ==========================================================================
+   V12 FINAL HOMEPAGE & MOBILE COMPACTNESS POLISH (12.12.2026)
+   ========================================================================== */
+
+/* 1. Strictly hide 17-stones drawer until clicked (saves ~3 mobile screens!) */
+#v9-stones17-drawer[hidden] {
+  display: none !important;
+}
+
+/* 2. Fix wide category card text overflow on desktop (Igor Screenshot 2) */
+.v7-cat-card--wide .v7-cat-body {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.v7-cat-body h3,
+.v7-cat-body p {
+  max-width: 100% !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+
+/* 3. Desktop Calculator Left Column Perks Box — balances left & right columns (Igor Screenshot 1) */
+.v7-calc-body > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.v12-calc-left-perks {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #F3F8FF 0%, #FFFFFF 100%);
+  border: 1px solid #CFDDF0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v12-perks-kicker {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gm-accent-soft);
+  border: 1px solid var(--gm-accent-line);
+  color: var(--gm-accent-ink);
+  font: 700 11px/1.2 var(--gm-font);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.v12-perks-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.v12-perks-list li {
+  position: relative;
+  padding-left: 22px;
+  font: 400 13.6px/1.44 var(--gm-font);
+  color: var(--gm-body);
+}
+.v12-perks-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--gm-accent);
+  font-weight: 800;
+}
+.v12-perks-list li strong {
+  color: var(--gm-navy);
+  font-weight: 700;
+}
+.v12-perks-foot {
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gm-line);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.v12-perks-foot img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--gm-line-strong);
+  flex: none;
+}
+.v12-perks-foot div strong {
+  display: block;
+  font: 700 13.5px/1.25 var(--gm-font);
+  color: var(--gm-navy);
+}
+.v12-perks-foot div span {
+  display: block;
+  margin-top: 2px;
+  font: 400 12.2px/1.35 var(--gm-font);
+  color: var(--gm-muted);
+}
+
+/* 4. Calculator step badge NEVER wraps onto 2 lines (Igor Screenshot 9) */
+.v7-calc-badge {
+  white-space: nowrap !important;
+  flex: none !important;
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+}
+
+/* 5. Single-row 6-button filter bar on desktop (/nashi-raboty/ & homepage drawer) */
+.v7-filter-bar {
+  gap: 8px !important;
+}
+.v7-filter-btn {
+  padding: 9px 14px !important;
+  font-size: 13.4px !important;
+  white-space: nowrap !important;
+}
+
+/* 6. Mobile Portrait switcher tabs (hidden on desktop where full layout fits cleanly) */
+.v12-port-mob-tabs {
+  display: none;
+}
+
+/* 7. Mobile Hero Slide 2 vertical dark-to-light gradient so white text NEVER hits light zone (Igor Screenshot 4) */
+@media (max-width: 960px) {
+  .v7-hb-slide--promo {
+    background: linear-gradient(180deg, #1B2C5C 0%, #1E3369 52%, #243E7D 61%, #DCEAF9 77%, #F4F9FF 100%) !important;
+  }
+  .v7-hb-slide--promo .v7-hb-title,
+  .v7-hb-slide--promo .v7-hb-lead {
+    color: #FFFFFF !important;
+    text-shadow: 0 1px 2px rgba(15, 25, 54, 0.18);
+  }
+  .v7-hb-slide--promo .v7-btn-outline-w {
+    background: rgba(16, 27, 58, 0.44) !important;
+    border-color: rgba(255, 255, 255, 0.56) !important;
+    color: #FFFFFF !important;
+  }
+  .v7-hb-slide--promo .v7-ha-visual {
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #E7F0FA 100%) !important;
+    border-radius: 16px;
+    padding: 10px 12px 12px;
+  }
+  .v12-calc-left-perks {
+    display: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Compact 1-screen tabbed #portrety on mobile (saves 2+ full screens!) */
+  .v12-port-mob-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    padding: 4px;
+    margin-bottom: 14px;
+    border-radius: 13px;
+    background: var(--gm-ice);
+    border: 1px solid var(--gm-line-strong);
+  }
+  .v12-port-tab {
+    border: 0;
+    border-radius: 9px;
+    padding: 8px 5px;
+    background: transparent;
+    color: var(--gm-navy);
+    font: 700 11.6px/1.2 var(--gm-font);
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .v12-port-tab.is-active {
+    background: var(--gm-navy);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(24, 37, 74, 0.16);
+  }
+  #portrety .is-mob-port-hidden {
+    display: none !important;
+  }
+  #portrety .v7-portrait-pair {
+    margin-top: 0 !important;
+    gap: 0 !important;
+  }
+  #portrety .v7-portrait-fig img {
+    max-height: 300px !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    background: #232933 !important;
+  }
+  #portrety .v7-portrait-fig img.is-portrait-board {
+    max-height: 320px !important;
+    background: #5E3A20 !important;
+  }
+
+  /* Calculator mobile top row: clean 1-line title + "Шаг 1 / 4" pill */
+  .v7-calc-top-row {
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .v7-calc-badge {
+    font-size: 11.5px !important;
+    padding: 4px 10px !important;
+  }
+
+  /* Single-row touch-scrollable works filter bar on mobile (0 truncated prices + 1st photo immediately visible!) */
+  .v7-filter-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 7px !important;
+    margin-inline: -15px !important;
+    padding: 2px 15px 6px !important;
+  }
+  .v7-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .v7-filter-btn {
+    flex: none !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    padding: 8px 13px !important;
+    font-size: 12.6px !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+}

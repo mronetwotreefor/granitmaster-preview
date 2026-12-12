@@ -554,7 +554,7 @@
       stepPanels.forEach((p) => { p.hidden = Number(p.dataset.calcStep) !== state.step; });
       const list = stepsList();
       const pos = Math.max(1, list.indexOf(state.step) + 1);
-      if (badgeEl) badgeEl.textContent = `Шаг ${state.step} из 4`;
+      if (badgeEl) badgeEl.textContent = `Шаг ${state.step} / 4`;
       if (barFill) barFill.style.width = `${Math.min(100, Math.max(25, state.step * 25))}%`;
       calcTabs.forEach((tab) => {
         const s = Number(tab.dataset.jumpStep || 1);
@@ -1038,6 +1038,25 @@
     });
     window.addEventListener('resize', syncMobCalc, { passive: true });
     syncMobCalc();
+  }
+
+
+  // V12 mobile compact tab switcher for #portrety
+  const portTabs = [...document.querySelectorAll('[data-port-tab]')];
+  const portPanes = [...document.querySelectorAll('[data-port-pane]')];
+  if (portTabs.length && portPanes.length) {
+    const activatePortTab = (key) => {
+      portTabs.forEach((btn) => {
+        const on = btn.dataset.portTab === key;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', String(on));
+      });
+      portPanes.forEach((pane) => {
+        pane.classList.toggle('is-mob-port-hidden', pane.dataset.portPane !== key);
+      });
+    };
+    portTabs.forEach((btn) => btn.addEventListener('click', () => activatePortTab(btn.dataset.portTab)));
+    activatePortTab('retouch');
   }
 
 })();
