@@ -1,6 +1,4 @@
 /* blocks.css — 6 новых блоков ГранитМастер (стиль B). Только токены из tokens.css. */
-@font-face{font-family:"Golos Text";src:url("/granitmaster-preview/assets/golos-regular.ttf") format("truetype");font-weight:400 500;font-display:swap}
-@font-face{font-family:"Golos Text";src:url("/granitmaster-preview/assets/golos-semibold.ttf") format("truetype");font-weight:600 900;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;font:var(--gm-text);color:var(--gm-body);background:var(--gm-white)}
 img{display:block;max-width:100%}

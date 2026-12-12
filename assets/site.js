@@ -38,7 +38,7 @@ if(grid){
   empty.hidden=found.length>0;more.hidden=found.length<=limit;
  };
  query.addEventListener('input',()=>{limit=12;filter();});
- group.addEventListener('change',()=>{if((grid.dataset.category||'')!==group.value){location.href=group.value?'/catalog/'+group.value+'/':'/catalog/';return;}limit=12;filter();});
+ group.addEventListener('change',()=>{if((grid.dataset.category||'')!==group.value){location.href=group.value?'/granitmaster-preview/catalog/'+group.value+'/':'/granitmaster-preview/catalog/';return;}limit=12;filter();});
  more.addEventListener('click',()=>{limit+=12;filter();});
  document.querySelector('[data-reset]')?.addEventListener('click',()=>{query.value='';group.value=grid.dataset.category||'';limit=12;filter();query.focus();});
  filter();

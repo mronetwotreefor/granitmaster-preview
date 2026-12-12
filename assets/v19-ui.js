@@ -24,7 +24,7 @@
  }));
  const bar=document.querySelector('.mobile-action');
  const helpTopics={
-  monument:['Покажите понравившуюся форму или расскажите о пожеланиях. Обсудим камень, размеры и оформление.','Хочу подобрать памятник: форма, камень и оформление.','/catalog/','Посмотреть формы ↗'],
+  monument:['Покажите понравившуюся форму или расскажите о пожеланиях. Обсудим камень, размеры и оформление.','Хочу подобрать памятник: форма, камень и оформление.','/granitmaster-preview/catalog/','Посмотреть формы ↗'],
   installation:['Пригодятся фотография участка и примерные размеры. Обсудим памятник, основание, доставку и монтаж.','Хочу обсудить памятник с установкой и полный состав расчёта.','/ustanovka-pamyatnikov/','Что входит в установку ↗'],
   landscaping:['Покажите, что уже есть на участке. Выберем нужные покрытия и элементы, уточним последовательность работ.','Хочу обсудить благоустройство участка и состав работ.','/blagoustroistvo-mogil/','Варианты благоустройства ↗']
  };
@@ -34,6 +34,6 @@
 
  // Same-origin document hints after explicit interest; no analytics, form data or cookies added.
  const warmed=new Set();
- function hint(event){const a=event.target.closest('a[href]');if(!a||warmed.size>=2||navigator.connection?.saveData||navigator.connection?.effectiveType?.includes('2g'))return;const target=new URL(a.href,location.href);if(target.origin!==location.origin||target.pathname===location.pathname||!['/ustanovka-pamyatnikov/','/nashi-raboty/','/catalog/family/','/blagoustroistvo-mogil/'].includes(target.pathname)||warmed.has(target.pathname))return;const link=document.createElement('link');link.rel='prefetch';link.href=target.pathname;link.as='document';document.head.append(link);warmed.add(target.pathname);}
+ function hint(event){const a=event.target.closest('a[href]');if(!a||warmed.size>=2||navigator.connection?.saveData||navigator.connection?.effectiveType?.includes('2g'))return;const target=new URL(a.href,location.href);if(target.origin!==location.origin||target.pathname===location.pathname||!['/ustanovka-pamyatnikov/','/granitmaster-preview/nashi-raboty/','/granitmaster-preview/catalog/family/','/blagoustroistvo-mogil/'].includes(target.pathname)||warmed.has(target.pathname))return;const link=document.createElement('link');link.rel='prefetch';link.href=target.pathname;link.as='document';document.head.append(link);warmed.add(target.pathname);}
  document.addEventListener('pointerover',hint,{passive:true});document.addEventListener('focusin',hint);
 })();

@@ -1120,4 +1120,50 @@
     activatePortTab('retouch');
   }
 
+
+  // =========================================================================
+  // V14 STICKY HEADER COMPACT-ON-SCROLL & LEGACY [data-request] -> #quick-lead-dialog BRIDGE
+  // =========================================================================
+  const siteHdr = document.querySelector('.site-header');
+  if (siteHdr) {
+    let hdrTick = false;
+    const syncHdrScroll = () => {
+      siteHdr.classList.toggle('is-scrolled', window.scrollY > 70);
+      hdrTick = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!hdrTick) {
+        hdrTick = true;
+        requestAnimationFrame(syncHdrScroll);
+      }
+    }, { passive: true });
+    syncHdrScroll();
+  }
+
+  // Bridge legacy [data-request] buttons on 157 catalog model pages & inner service pages
+  // directly to our unified #quick-lead-dialog (submits straight to /api/callback.php!)
+  document.addEventListener('click', (e) => {
+    const reqBtn = e.target.closest('[data-request]');
+    if (!reqBtn) return;
+    const qlDlg = document.getElementById('quick-lead-dialog');
+    if (!qlDlg || typeof qlDlg.showModal !== 'function') return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const mName = (reqBtn.dataset.modelName || '').trim();
+    const mId = (reqBtn.dataset.modelId || '').trim();
+    const subj = (reqBtn.dataset.requestSubject || '').trim();
+    const label = mName ? `Модель ${mName}${mId ? ' (' + mId + ')' : ''}` : (subj || 'Расчёт памятника и работ на участке');
+    const tEl = document.getElementById('ql-title');
+    const sEl = document.getElementById('ql-sub');
+    const sumEl = document.getElementById('ql-summary');
+    const srcEl = document.getElementById('ql-source');
+    if (tEl) tEl.textContent = mName ? `Рассчитать: ${mName}` : 'Рассчитать стоимость под ваш участок';
+    if (sEl) sEl.textContent = 'Укажите номер и удобный способ связи — Николай посчитает точную смету камня, оформления и установки.';
+    if (sumEl) sumEl.value = label.slice(0, 100);
+    if (srcEl) srcEl.value = mId ? `model_${mId}` : 'inner_request_btn';
+    track('request_opened');
+    ensureCallbackChallenge();
+    qlDlg.showModal();
+  }, true);
+
 })();
