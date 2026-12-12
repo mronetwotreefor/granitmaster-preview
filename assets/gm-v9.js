@@ -547,7 +547,18 @@
           </article>
         `).join('');
       }
-      if (summaryField) summaryField.value = `Подбор v7 (${root.dataset.style || 'a'}): ${state.task}, основание: ${state.base}, портрет: ${state.portrait}, место: ${state.place} (${b.range})`;
+      const TASK_RU = { single: 'Одиночный гранит', family: 'Двойной / семейный', svo: 'Воинский / СВО', tilt: 'Выравнивание', economy: 'Бюджетный бетон' };
+      const BASE_RU = { slab: 'монолитная плита 15 см', ground: 'установка в грунт', tilted: 'переустановка' };
+      const PORT_RU = { engraving: 'гравировка', ceramic: 'фотокерамика/стекло', none: 'без портрета', has_old: 'ретушь старого фото' };
+      const humanPicked = [
+        TASK_RU[state.task] || state.task,
+        state.task === 'economy' ? null : (BASE_RU[state.base] || state.base),
+        (state.task === 'economy' || state.task === 'tilt') ? null : (PORT_RU[state.portrait] || state.portrait),
+        state.place
+      ].filter(Boolean).join(' · ');
+      const pickedEl = document.getElementById('v13-calc-picked');
+      if (pickedEl) pickedEl.innerHTML = `<b>✓ Ваши ответы сохранены:</b> ${humanPicked}`;
+      if (summaryField) summaryField.value = `Квиз: ${humanPicked} (${b.range})`;
       if (goalField) goalField.value = b.goal;
     };
     const syncCalc = () => {
@@ -568,7 +579,7 @@
     calcTabs.forEach((tab) => tab.addEventListener('click', () => { state.step = Number(tab.dataset.jumpStep || 1); syncCalc(); }));
     document.querySelectorAll('[data-calc-field]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (!qStarted) { qStarted = true; track('quiz_started'); }
+        if (!qStarted) { qStarted = true; track('quiz_started'); ensureCallbackChallenge(); }
         const f = btn.dataset.calcField;
         state[f] = btn.dataset.calcValue;
         document.querySelectorAll(`[data-calc-field="${f}"]`).forEach((s) => s.setAttribute('aria-pressed', String(s === btn)));
@@ -588,7 +599,7 @@
       const list = stepsList();
       const i = list.indexOf(state.step);
       if (i >= 0 && i < list.length - 1) { state.step = list[i + 1]; syncCalc(); }
-      else document.getElementById('v4-calc-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else (document.getElementById('v4-calc-form') || document.getElementById('v4-calc-result'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     document.querySelectorAll('[data-preset-calc]').forEach((el) => {
       el.addEventListener('click', (e) => {
@@ -641,6 +652,30 @@
 
   let formStartedTracked = false;
   let userEngaged = false;
+  let cbChallengeCache = null;
+  let cbChallengeInFlight = null;
+
+  const ensureCallbackChallenge = async () => {
+    if (cbChallengeCache && (Date.now() - cbChallengeCache.fetchedAt) < 900000) return cbChallengeCache;
+    if (cbChallengeInFlight) return cbChallengeInFlight;
+    cbChallengeInFlight = (async () => {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 2500);
+        const r = await fetch('/api/callback.php', { method: 'GET', headers: { 'Accept': 'application/json' }, signal: ctrl.signal });
+        clearTimeout(t);
+        if (r.ok) {
+          const d = await r.json().catch(() => null);
+          if (d?.challenge && d?.consent_version) {
+            cbChallengeCache = { challenge: d.challenge, consent_version: d.consent_version, fetchedAt: Date.now() };
+            return cbChallengeCache;
+          }
+        }
+      } catch {}
+      return null;
+    })().finally(() => { cbChallengeInFlight = null; });
+    return cbChallengeInFlight;
+  };
 
   document.querySelectorAll('[data-pdf-guide]').forEach((a) => {
     a.addEventListener('click', () => track('pdf_guide_downloaded'));
@@ -659,6 +694,7 @@
     };
     phoneIn?.addEventListener('focus', () => {
       userEngaged = true;
+      ensureCallbackChallenge();
       if (!formStartedTracked) { formStartedTracked = true; track('form_started'); }
     });
     phoneIn?.addEventListener('input', clear);
@@ -679,47 +715,70 @@
       const sourceBlock = form.querySelector('input[name="source_block"]')?.value || 'homepage_v7';
       const code = 'ГМ-' + String(Math.floor(1000 + Math.random() * 9000));
 
+      const rawName = (form.querySelector('input[name="name"]')?.value || '').replace(/[\x00-\x1F\x7F]+/g, ' ').trim().slice(0, 70);
+      const rawWishes = (form.querySelector('[name="wishes"]')?.value || '').replace(/[\x00-\x1F\x7F]+/g, ' ').trim();
+      const rawSummary = (form.querySelector('[name="calc_summary"]')?.value || '').replace(/[\x00-\x1F\x7F]+/g, ' ').trim();
+      const chShort = channel.includes('MAX') ? 'MAX' : (channel.includes('Telegram') ? 'TG' : 'Звонок');
+      const utmObj = getUtm();
+      const utmTag = utmObj.utm_source ? ` [${utmObj.utm_source}]` : '';
+      const compactCtx = `${chShort} · ${rawSummary || sourceBlock}${rawWishes ? ' · ' + rawWishes : ''}${utmTag}`
+        .replace(/[\x00-\x1F\x7F]+/g, ' ')
+        .trim()
+        .slice(0, 120);
+
       if (subBtn) subBtn.disabled = true;
       let accepted = false;
+      let serverReqId = '';
       try {
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 2500);
-        const res = await fetch('/api/lead.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: ctrl.signal,
-          body: JSON.stringify({
-            lead_id: code,
-            phone: '+' + digits,
-            name: (form.querySelector('input[name="name"]')?.value || '').trim(),
-            channel,
-            source_block: sourceBlock,
-            style_variant: root.dataset.style || 'a',
-            page_url: window.location.pathname,
-            utm: getUtm(),
-            wishes: (form.querySelector('[name="wishes"]')?.value || '').trim(),
-            summary: (form.querySelector('[name="calc_summary"]')?.value || '').trim(),
-            pdn_consent: true,
-            promo_consent: Boolean(form.querySelector('input[name="promo_consent"]')?.checked),
-          }),
-        });
-        clearTimeout(t);
-        if (res.ok) {
-          const data = await res.json().catch(() => ({}));
-          if (data?.ok === true) {
-            accepted = true;
-            track(goal);
-            if (extraGoal) track(extraGoal);
+        // 1. Primary REG.RU production backend: /api/callback.php (SQLite + /obrashcheniya/ + @granitmaster24_team_bot)
+        const chData = await ensureCallbackChallenge();
+        if (chData?.challenge && chData?.consent_version) {
+          const waitMs = Math.max(0, 2150 - (Date.now() - (chData.fetchedAt || 0)));
+          if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs));
+          const idemBytes = new Uint8Array(16);
+          (window.crypto || window.msCrypto).getRandomValues(idemBytes);
+          const idemHex = Array.from(idemBytes, (b) => b.toString(16).padStart(2, '0')).join('');
+          const ctrl1 = new AbortController();
+          const t1 = setTimeout(() => ctrl1.abort(), 3500);
+          const res1 = await fetch('/api/callback.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: ctrl1.signal,
+            body: JSON.stringify({
+              phone: '+7' + digits.slice(1),
+              name: rawName,
+              preferred_time: 'anytime',
+              context: compactCtx,
+              consent: true,
+              consent_version: chData.consent_version,
+              website: '',
+              idempotency_key: idemHex,
+              challenge: chData.challenge,
+            }),
+          });
+          clearTimeout(t1);
+          if (res1.ok || res1.status === 201) {
+            const d1 = await res1.json().catch(() => ({}));
+            if (d1?.accepted === true) {
+              accepted = true;
+              if (d1.request_id) serverReqId = String(d1.request_id);
+              cbChallengeCache = null;
+              track(goal);
+              if (extraGoal) track(extraGoal);
+              window.dispatchEvent(new CustomEvent('gm-lead-delivered', { detail: { id: serverReqId || code, source: sourceBlock } }));
+            }
           }
         }
       } catch {}
-      if (subBtn) subBtn.disabled = false;
 
+      if (subBtn) subBtn.disabled = false;
+      const finalCode = serverReqId ? ('ГМ-' + serverReqId) : code;
       const parentDlg = form.closest('dialog');
       if (parentDlg?.open) parentDlg.close();
-      if (tyIdSpan) tyIdSpan.textContent = '#' + code;
+      if (tyIdSpan) tyIdSpan.textContent = '#' + finalCode;
       if (tyChannelSpan) tyChannelSpan.textContent = channel;
-      const anonMsg = encodeURIComponent(`Здравствуйте, Николай! Мой расчёт #${code} на сайте ГранитМастер.`);
+      const detailTail = rawSummary ? ` (${rawSummary}${rawWishes ? '; ' + rawWishes : ''})` : (rawWishes ? ` (${rawWishes})` : '');
+      const anonMsg = encodeURIComponent(`Здравствуйте, Николай! Заявка #${finalCode} с сайта ГранитМастер${detailTail}.`);
       if (tyTgLink) tyTgLink.href = `${TG_BASE}?text=${anonMsg}`;
       if (tyMaxLink) tyMaxLink.href = MAX_BASE;
       const standBadge = document.getElementById('ty-stand-note');
@@ -804,8 +863,10 @@
     if (mobBar && document.body.dataset.page === 'homepage') {
       mobBar.classList.toggle('v19-action-hidden', !(ratio >= 0.14 && !formVis));
     }
+    const gmW = document.querySelector('.gm-widget');
+    if (gmW) gmW.classList.toggle('is-form-hidden', Boolean(formVis && window.innerWidth <= 720));
   };
-  const hideZones = ['#podbor', '#v7-fix-banner', '#contacts', '#site-footer'].map((s) => document.querySelector(s)).filter(Boolean);
+  const hideZones = ['#v4-calc-form', '#masterskaya .v4-lead-form', '#v7-fix-banner', '#contacts', '#site-footer'].map((s) => document.querySelector(s)).filter(Boolean);
   if ('IntersectionObserver' in window && hideZones.length) {
     const vis = new Set();
     const zio = new IntersectionObserver((entries) => {
@@ -1031,7 +1092,7 @@
     mobCalcToggle.addEventListener('click', () => {
       userExpandedCalc = true;
       syncMobCalc();
-      calcResBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      (document.getElementById('v4-calc-form') || calcResBox).scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     document.querySelectorAll('[data-calc-field], [data-jump-step], #v4-calc-next, #v4-calc-back').forEach((el) => {
       el.addEventListener('click', () => setTimeout(syncMobCalc, 20));

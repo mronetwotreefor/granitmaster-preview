@@ -3848,3 +3848,46 @@ html[data-style="a"] .v7-fix-copy h2 em { color: #CBE6FF; }
     text-overflow: clip !important;
   }
 }
+
+
+/* ==========================================================================
+   V13 CALCULATOR SAVED-ANSWERS SUMMARY & 1-SCREEN MOBILE FORM (Screenshots 2 & 3)
+   ========================================================================== */
+.v13-calc-picked {
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid #C8DCF2;
+  color: var(--gm-navy);
+  font: 600 12.6px/1.36 var(--gm-font);
+}
+.v13-calc-picked b {
+  color: var(--gm-accent-ink);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  /* Remove the 3 redundant monument photo cards & long prose on mobile Step 4 so the phone form is immediately visible! */
+  #v4-calc-result .v7-res-examples,
+  #v4-calc-result .v7-res-desc {
+    display: none !important;
+  }
+  #v4-calc-result {
+    padding: 14px !important;
+    border-radius: 15px !important;
+  }
+  #v4-calc-result .v7-res-lbl {
+    font-size: 10.5px !important;
+    margin-bottom: 3px !important;
+  }
+  #v4-calc-result .v7-res-range {
+    font-size: 17.5px !important;
+    line-height: 1.22 !important;
+    margin-bottom: 0 !important;
+  }
+  #v4-calc-result .v4-lead-form {
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+    gap: 9px !important;
+  }
+}
