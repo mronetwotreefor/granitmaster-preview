@@ -1087,3 +1087,102 @@ html[data-style="a"] {
   .v8-wg-stage img { max-height: 44dvh; }
   .v8-wg-info { padding: 18px; }
 }
+
+
+/* ==========================================================================
+   V10 HEADER & MAIN NAV REFINEMENTS (12.12.2026)
+   Slimmer single-tier top header + uniform 14px/600 typography across all nav items
+   ========================================================================== */
+.site-header .v7-header-main {
+  min-height: 54px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  gap: 14px !important;
+}
+.v7-hdr-brand .brand img {
+  height: 34px !important;
+}
+.site-header .v7-brand-note {
+  padding-left: 12px !important;
+  gap: 1px !important;
+}
+.site-header .v7-brand-note strong {
+  font-size: 13px !important;
+}
+.site-header .v7-brand-note span {
+  font-size: 11.5px !important;
+}
+.site-header .v7-hdr-addr {
+  padding: 5px 11px !important;
+  border-radius: 10px !important;
+  gap: 7px !important;
+}
+.site-header .v7-hdr-addr strong {
+  font-size: 12.8px !important;
+}
+.site-header .v7-hdr-addr small {
+  font-size: 11.3px !important;
+}
+.v7-hdr-msg {
+  flex-direction: row !important;
+  gap: 6px !important;
+}
+.site-header .v7-hdr-pills a {
+  padding: 4px 10px 4px 6px !important;
+  font-size: 12.5px !important;
+}
+.site-header .v7-hdr-pills img {
+  width: 17px !important;
+  height: 17px !important;
+}
+.site-header .v7-hdr-call {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.site-header .v7-hdr-call .phone {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  color: var(--gm-navy) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--gm-navy) !important;
+}
+.v7-hdr-cb-btn {
+  padding: 7px 14px !important;
+  min-height: 35px !important;
+  border-radius: 9px !important;
+  font-size: 12.8px !important;
+}
+
+/* Uniform main-nav typography: every item & dropdown summary identical 14px / 600 */
+.site-header .main-nav .nav-row {
+  min-height: 43px !important;
+  gap: 6px !important;
+}
+.site-header .main-nav .nav-row > a,
+.site-header .main-nav .nav-drop > summary,
+.site-header .main-nav .nav-drop > summary > span,
+.site-header .main-nav .v7-promo-nav-link {
+  font-family: "Golos Text", system-ui, -apple-system, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+}
+.site-header .main-nav .nav-drop > summary {
+  padding: 6px 4px !important;
+  background: transparent !important;
+  border: 0 !important;
+  color: #F4F7FC !important;
+}
+.site-header .main-nav .nav-row > a:not(.v7-promo-nav-link) {
+  padding: 6px 4px !important;
+  color: #F4F7FC !important;
+}
+.site-header .main-nav .v7-promo-nav-link {
+  padding: 4px 11px !important;
+  margin-block: 4px !important;
+}
+@media (max-width: 1180px) and (min-width: 960px) {
+  .site-header .v7-brand-note { display: none !important; }
+}

@@ -386,9 +386,21 @@
     });
   }
 
+  // Trigger drawer from 6th showcase card button
+  document.querySelectorAll('[data-expand-all-works]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      if (allWorksToggle && allWorksWrap) {
+        e.preventDefault();
+        if (allWorksWrap.hidden) allWorksToggle.click();
+        allWorksWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
   const filterBtns = [...document.querySelectorAll('[data-work-filter]')];
   const workCards = [...document.querySelectorAll('.v7-work-card[data-work-group], .v8-work-card[data-work-group]')];
   const filterStatus = document.getElementById('gm-works-count');
+  const worksFiller = document.querySelector('[data-works-filler]');
   if (filterBtns.length && workCards.length) {
     const applyFilter = (group) => {
       let shown = 0;
@@ -398,6 +410,16 @@
         card.hidden = !match;
         if (match) shown += 1;
       });
+      if (worksFiller) {
+        const rem = shown % 3;
+        if (rem === 0) {
+          worksFiller.hidden = true;
+          worksFiller.classList.remove('is-span-2');
+        } else {
+          worksFiller.hidden = false;
+          worksFiller.classList.toggle('is-span-2', rem === 1);
+        }
+      }
       filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.workFilter === group)));
       if (filterStatus) filterStatus.textContent = `Показано работ: ${shown}`;
     };

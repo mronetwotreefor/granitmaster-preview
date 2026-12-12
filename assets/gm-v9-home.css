@@ -2855,3 +2855,325 @@ html[data-style="a"] .v7-fix-copy h2 em { color: #CBE6FF; }
   .v7-2gis-card { flex: 0 0 85% !important; min-width: 268px; }
   .v7-2gis-btn { height: 430px !important; }
 }
+
+
+/* ==========================================================================
+   V10 HOMEPAGE & WORKS GALLERY POLISH (12.12.2026)
+   ========================================================================== */
+
+/* #2 · Slide 02 Promo: dark navy left -> bright ice-white right so black granite shines */
+.v7-hb-slide--promo {
+  background: linear-gradient(96deg, #1B2C5C 0%, #264180 43%, #D6E7FA 72%, #F4F9FF 100%) !important;
+  border: 1px solid var(--gm-line);
+}
+.v7-hb-promo-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 52% 48%, #FFFFFF 0%, rgba(255, 255, 255, 0.76) 58%, rgba(226, 239, 252, 0.45) 100%);
+  box-shadow: 0 16px 38px rgba(18, 32, 68, 0.12);
+}
+.v7-hb-promo-visual img {
+  max-height: 312px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  mix-blend-mode: normal !important;
+  filter: drop-shadow(0 18px 28px rgba(16, 28, 58, 0.20));
+}
+.v7-hb-promo-cap {
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--gm-line-strong);
+  color: var(--gm-navy);
+  font: 700 12.5px/1.2 var(--gm-font);
+}
+
+/* #3 · Slide 03 SVO & Turnkey: equal height photo cards */
+.v7-hb-svo-photos {
+  align-items: stretch !important;
+}
+.v7-hb-svo-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.v7-hb-svo-card figcaption {
+  flex: 1 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+/* #6 · Starter monument forms: 5 thumbnails spanning 100% width + hide pager on desktop */
+.v7-mini-thumbs {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  width: 100% !important;
+}
+.v7-mini-thumb {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3 !important;
+}
+@media (min-width: 721px) {
+  .v7-offers-foot {
+    display: none !important;
+  }
+}
+
+/* #7 · Active promos: crisp white title on dark blue card + static 4-column grid on desktop */
+.v7-promo-tile--dark h4 {
+  color: #FFFFFF !important;
+}
+.v7-promo-tile--dark p {
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+.v7-promo-tile--dark .v7-pt-link {
+  color: #B4EBC6 !important;
+}
+@media (min-width: 1081px) {
+  .v7-promos-strip-head .v7-head-actions,
+  #v7-promos-foot {
+    display: none !important;
+  }
+  .v7-promos-track {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    overflow: visible !important;
+    cursor: default !important;
+    padding-bottom: 0 !important;
+  }
+  .v7-promo-tile {
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+}
+
+/* #8 · Complexes footer link */
+.v10-complex-all-link {
+  font: 700 14px/1.2 var(--gm-font);
+  color: var(--gm-navy);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--gm-line-strong);
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.v10-complex-all-link:hover {
+  background: var(--gm-navy);
+  border-color: var(--gm-navy);
+  color: #FFFFFF;
+}
+
+/* #9 · Works 6th showcase card with 2x2 real photo mosaic (no empty card!) */
+.v7-story-more.v10-story-showcase {
+  padding: 20px !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  background: linear-gradient(165deg, #FFFFFF 0%, #F1F8FF 58%, #E7F4EA 100%) !important;
+  border: 1.5px solid var(--gm-accent-line) !important;
+  gap: 16px !important;
+}
+.v10-mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 340px;
+}
+.v10-mosaic-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 162px;
+  height: 100%;
+  background: var(--gm-lav);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+.v10-mosaic-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.26s ease;
+}
+.v10-mosaic-item:hover img {
+  transform: scale(1.04);
+}
+.v10-mosaic-item span {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(22, 33, 62, 0.84);
+  color: #FFFFFF;
+  font: 700 11.8px/1.2 var(--gm-font);
+}
+.v10-showcase-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 4px 4px;
+}
+.v10-showcase-body h3 {
+  font-size: 22px;
+  line-height: 1.22;
+  color: var(--gm-navy);
+}
+.v10-showcase-body p {
+  font-size: 14.8px;
+  line-height: 1.54;
+  color: var(--gm-body);
+}
+.v10-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Smart grid filler card so filtered 3-column works grid never leaves white void */
+.v10-works-filler {
+  background: linear-gradient(145deg, var(--gm-ice) 0%, #FFFFFF 60%, var(--gm-accent-soft) 100%) !important;
+  border: 1.5px solid var(--gm-accent-line) !important;
+  padding: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+}
+.v10-works-filler[hidden] {
+  display: none !important;
+}
+@media (min-width: 1081px) {
+  .v10-works-filler.is-span-2 {
+    grid-column: span 2;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 24px !important;
+  }
+  .v10-works-filler.is-span-2 .v10-wf-photo {
+    width: 280px;
+    flex: none;
+  }
+}
+.v10-wf-photo {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--gm-lav);
+}
+.v10-wf-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v10-wf-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.v10-wf-copy h3 {
+  font: 700 20px/1.24 var(--gm-font);
+  color: var(--gm-navy);
+  margin: 0;
+}
+.v10-wf-copy p {
+  font: 400 14.5px/1.52 var(--gm-font);
+  color: var(--gm-body);
+  margin: 0;
+}
+
+/* #14 · 2GIS Reviews: clean 5-star summary pill + full-width crisp readable cards */
+.v10-2gis-rating-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--gm-ice);
+  border: 1px solid #CBE0F5;
+  font: 600 14.5px/1.2 var(--gm-font);
+  color: var(--gm-navy);
+}
+.v10-2gis-rating-bar img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.v10-2gis-rating-bar strong {
+  font-size: 17px;
+  font-weight: 800;
+}
+.v10-2gis-stars {
+  color: var(--gm-star);
+  font-size: 17px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.v10-2gis-sep {
+  color: var(--gm-muted);
+}
+.v7-2gis-btn {
+  height: 468px !important;
+  padding: 10px 14px 40px !important;
+  background: #FFFFFF !important;
+  overflow: hidden !important;
+  position: relative !important;
+  display: block !important;
+}
+.v7-2gis-btn img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+}
+.v7-2gis-btn::after {
+  content: "Читать крупно +";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.94) 44%, #FFFFFF 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  font: 700 12.8px/1.2 var(--gm-font);
+  color: var(--gm-steel);
+  pointer-events: none;
+}
+.v7-2gis-card:hover .v7-2gis-btn::after {
+  color: var(--gm-navy);
+}
+@media (max-width: 720px) {
+  .v7-hb-promo-visual img {
+    max-height: 168px !important;
+  }
+  .v7-2gis-btn {
+    height: 420px !important;
+  }
+}
